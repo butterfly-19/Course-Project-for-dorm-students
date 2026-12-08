@@ -16,7 +16,7 @@ function escapeHtml(value) {
     }[character]));
 }
 
-// ===== Вкладки =====
+// Вкладки
 document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -36,7 +36,7 @@ document.querySelectorAll('.tab').forEach(btn => {
     });
 });
 
-// Админ-вкладка только для тебя
+// Админ-вкладка
 if (userId === ADMIN_ID) {
     const tabs = document.getElementById('tabs');
     const adminBtn = document.createElement('button');
@@ -57,7 +57,7 @@ if (userId === ADMIN_ID) {
     });
 }
 
-// ===== Профиль =====
+// Профиль
 async function loadProfile() {
     if (!userId) return;
     
@@ -162,7 +162,7 @@ document.getElementById('profile-form').addEventListener('submit', async (e) => 
     }
 });
 
-// ===== Tinder =====
+// Поиск
 let candidates = [];
 let currentIndex = 0;
 let lastSkippedUserId = null;
@@ -283,7 +283,7 @@ document.getElementById('btn-like').addEventListener('click', async () => {
     }
 });
 
-// ===== Чаты =====
+// Чаты
 async function loadChats() {
     const container = document.getElementById('chat-list');
     container.innerHTML = '<div class="card empty-state"><p>Загружаем анкеты…</p></div>';
@@ -345,7 +345,7 @@ async function loadChats() {
     }
 }
 
-// ===== Админка =====
+// Админка
 async function loadApproved() {
     const res = await fetch('/api/admin/approved');
     const users = await res.json();

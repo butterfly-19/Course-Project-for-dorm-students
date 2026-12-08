@@ -42,7 +42,7 @@ def init_db():
         )
     """)
 
-    # Добавляем новые поля в уже существующую базу, не удаляя анкеты.
+    
     cur.execute("PRAGMA table_info(users)")
     existing_columns = {row[1] for row in cur.fetchall()}
     if "study_direction" not in existing_columns:
@@ -88,7 +88,7 @@ class LikeRequest(BaseModel):
 
 
 def calculate_compatibility(profile, candidate):
-    # Сравниваем заполненные ответы; пол уже совпадает благодаря фильтру поиска.
+    
     fields = [4, 5, 6, 7, 8, 9, 13, 14]
     compared = 0
     matched = 0
@@ -342,17 +342,17 @@ async def delete_user(user_id: int):
 
 async def send_to_admin(profile: Profile):
     text = (
-        f"🆕 <b>Новая анкета на модерацию</b>\n\n"
-        f"👤 {profile.name}\n"
-        f"{'👨' if profile.gender == 'Парень' else '👩'} {profile.gender}\n"
-        f"🏠 {profile.dorm}, {profile.floor} этаж\n"
-        f"{'🦉' if profile.sleep_mode == 'Сова' else '🐓'} {profile.sleep_mode}\n"
-        f"📅 {profile.schedule}\n"
-        f"{'🎉' if 'компании' in profile.lifestyle else '🔇'} {profile.lifestyle}\n"
-        f"📍 {profile.campus}\n\n"
-        f"🎓 Направление: "
+        f" <b>Новая анкета на модерацию</b>\n\n"
+        f" {profile.name}\n"
+        f"{'' if profile.gender == 'Парень' else ''} {profile.gender}\n"
+        f" {profile.dorm}, {profile.floor} этаж\n"
+        f"{'' if profile.sleep_mode == 'Сова' else ''} {profile.sleep_mode}\n"
+        f" {profile.schedule}\n"
+        f"{'' if 'компании' in profile.lifestyle else ''} {profile.lifestyle}\n"
+        f" {profile.campus}\n\n"
+        f" Направление: "
         f"{escape(profile.study_direction or 'Не указано')}\n"
-        f"📚 Курс: {escape(profile.study_year or 'Не указан')}\n\n"
+        f" Курс: {escape(profile.study_year or 'Не указан')}\n\n"
         f"<i>«{profile.description}»</i>\n\n"
         f"ID: <code>{profile.user_id}</code>"
     )

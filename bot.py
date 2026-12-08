@@ -1,4 +1,4 @@
-# bot.py
+
 import asyncio
 import os
 import sqlite3
@@ -19,7 +19,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
     ]])
     await update.message.reply_text(
-        "Привет! 👋\nЭто приложение для поиска сожителя в общагах МАИ.\n\n"
+        "Привет! \nЭто приложение для поиска сожителя в общагах МАИ.\n\n"
         "Нажми кнопку ниже, чтобы открыть:",
         reply_markup=keyboard
     )
@@ -31,7 +31,7 @@ async def moderation_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     action, user_id = query.data.split("_")
     user_id = int(user_id)
 
-    # Меняем статус в базе
+    
     conn = sqlite3.connect("roommate.db")
     cur = conn.cursor()
     new_status = "approved" if action == "approve" else "rejected"
@@ -45,12 +45,12 @@ async def moderation_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
         parse_mode="HTML"
     )
 
-    # Уведомляем пользователя
+    
     try:
         if action == "approve":
             await context.bot.send_message(
                 chat_id=user_id,
-                text="🎉 Твоя анкета одобрена!\nТеперь тебя могут найти другие студенты."
+                text=" Твоя анкета одобрена!\nТеперь тебя могут найти другие студенты."
             )
         else:
             await context.bot.send_message(
