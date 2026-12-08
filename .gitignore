@@ -1,0 +1,34 @@
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+bot_token.txt
+token.txt
+token.json
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases and user data
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+
+# Logs and local machine files
+*.log
+.DS_Store
+.vscode/
+.idea/
