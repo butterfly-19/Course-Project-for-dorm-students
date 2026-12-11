@@ -284,7 +284,7 @@ textarea.form-control { min-height: 104px; resize: vertical; line-height: 1.5; }
 .admin-list .card button { background: rgba(214, 57, 57, 0.16); color: #f0a1a1; }
 .refresh-button.btn { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; border-color: var(--app-border); border-radius: 8px; background: var(--app-surface); color: #c5ccd6; font-size: 13px; font-weight: 600; }
 
-/* A flat, compact Tabler look: consistent surfaces and restrained corners. */
+
 .form-card.card, .empty-state.card, .candidate-card.card, .admin-list .card { border-radius: 9px; }
 .form-card .card-header { min-height: 52px; }
 .form-control, .form-select { border-color: var(--app-border); }
